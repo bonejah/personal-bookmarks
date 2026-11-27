@@ -1,33 +1,61 @@
 # 📑 Personal Bookmark Manager
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
 [![Dexie.js](https://img.shields.io/badge/Database-IndexedDB%20(Dexie)-34D399?style=flat-square)](https://dexie.org/)
+[![PWA](https://img.shields.io/badge/PWA-Installable-5A0FC8?style=flat-square)](https://vite-pwa-org.netlify.app/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com/)
 
-A modern, fast, and visually striking personal bookmark manager built with **React 18, Vite, TypeScript, Tailwind CSS, and Dexie.js (IndexedDB)**. 
+A fast, offline-first personal bookmark manager built with **React 19, Vite, TypeScript, Tailwind CSS v4 and Dexie.js (IndexedDB)**.
 
-Organize your web links by customizable subjects (*Studies, News, AI, Weather, Dev, Work, etc.*) with automatic visual metadata detection for platforms like YouTube, LinkedIn, GitHub, Twitter/X, and news outlets.
+Organize links into nested subjects (*Studies, News, AI, Weather, Dev, Work…*), with platform metadata detected automatically from the URL for YouTube, LinkedIn, GitHub, Twitter/X, weather services and news outlets.
+
+**Live demo:** [personal-bookmarks-jade.vercel.app](https://personal-bookmarks-jade.vercel.app/)
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
-- 🎯 **Organized by Subjects (Categories)**: Group bookmarks into categories like *Studies*, *News*, *AI*, *Weather*, *Work*, *Entertainment*, and *Dev & Tech*.
-- 🎨 **Custom Subjects Management**: Easily create, edit (icon + accent color), or delete custom subjects with real-time UI updates.
-- ⚡ **Smart URL Parser & Visual Display**:
-  - **YouTube**: Auto-detects channels (`@channelName`) and videos, displaying custom channel badges and high-res video thumbnails.
-  - **LinkedIn**: Formats profile names and company pages with dedicated brand badges.
-  - **GitHub**: Extracts repository `owner/repo` names automatically.
-  - **Twitter / X**: Clean formatting for `@username` handles.
-  - **Weather & News**: Automatic classification and high-resolution favicon extraction for any website.
-- 💾 **100% Local Storage (IndexedDB via Dexie.js)**: All data is stored securely in your browser's IndexedDB. Zero backend setup required, lightning-fast queries, and total privacy.
-- 📥 **Backup & Restore (JSON)**: Export your entire bookmark library to a `.json` backup file or restore it anytime with one click.
-- ☀️ / 🌙 **Light & Dark Theme**: Toggle between sleek dark glassmorphism and an eye-friendly soft slate light theme with `localStorage` persistence.
-- 🔍 **Real-Time Live Search**: Instant filtering by title, URL, tag, or domain name.
-- 📌 **Bookmark Controls**: Pin important links to top, copy URLs with 1-click feedback, edit notes, or delete bookmarks.
+### Organization
+
+- **Nested subjects** — create folders inside folders; a parent lists the bookmarks of its whole subtree and its badge shows the rolled-up count. Folders expand and collapse in the sidebar.
+- **Custom subjects** — create, edit (name, Lucide icon, accent color, parent folder) or delete a subject. Deleting a folder removes its descendants and their bookmarks, with undo.
+- **Pinning** — pinned bookmarks always sort to the top.
+- **Sorting and filtering** — sort by newest, oldest or alphabetical, and filter the grid by platform.
+
+### Capture
+
+- **Smart URL parser** — title, platform, badge detail and a suggested subject are derived from the URL alone, with no network request or page scraping:
+  - **YouTube** — videos (with `img.youtube.com` thumbnail) and `@channel` handles
+  - **LinkedIn** — `/in/` profiles and `/company/` pages
+  - **GitHub** — `owner/repo` and user profiles
+  - **Twitter / X** — `@username` handles
+  - **Weather / News / AI** — classified from a known-host list, with a generic fallback for everything else
+- **Duplicate detection** — URLs are normalized (protocol, `www.`, trailing slash, host case) before comparison, so the same link is not saved twice; path and query are preserved, since they are significant for things like YouTube video ids.
+
+### Bulk editing
+
+- **Selection mode** — select many bookmarks to pin, unpin, move or delete in one action.
+- **Drag and drop** — drag a card (or a whole selection) onto a subject in the sidebar to move it.
+- **Undo** — delete, bulk delete, move and folder deletion all show a toast with an Undo action.
+
+### Data
+
+- **100% local** — everything lives in your browser's IndexedDB. No backend, no account, no telemetry. The only outbound request is the favicon image fetched from Google's favicon service.
+- **JSON backup** — export the whole library to a dated `.json` file and restore it later.
+- **Browser bookmark import** — import a Netscape bookmark export (`.html`) from Chrome, Firefox, Edge or Safari; folder nesting becomes subjects and every link runs through the URL parser. Re-importing the same file skips duplicates instead of cloning them.
+- **Replace or merge** — import merges by default, or clears the database first when "Replace All" is checked. A separate "Clear All Data" action wipes everything.
+
+### Interface
+
+- **Command palette** — `⌘K` / `Ctrl+K` to add a bookmark, create a subject, jump to any subject, toggle the theme or open the backup tools.
+- **Keyboard shortcuts** — `n` adds a bookmark, `/` focuses the search field (both ignored while typing in a field).
+- **Live search** — instant filtering by title, URL, domain, tag or platform detail.
+- **Light and dark themes** — persisted in `localStorage`, with transitions suppressed during the switch so the UI repaints in a single flicker-free pass.
+- **Accessible modals** — Escape to close, focus moved into the dialog and restored on close, Tab trapped inside, body scroll locked.
+- **Installable PWA** — the app is precached by a service worker and updates itself automatically.
 
 ---
 
@@ -35,85 +63,70 @@ Organize your web links by customizable subjects (*Studies, News, AI, Weather, D
 
 | Layer | Technology |
 | :--- | :--- |
-| **Frontend Framework** | [React 18](https://react.dev/) + [Vite](https://vitejs.dev/) |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) + Glassmorphism UI |
+| **Framework** | [React 19](https://react.dev/) + [Vite 8](https://vitejs.dev/) |
+| **Language** | [TypeScript 6](https://www.typescriptlang.org/) |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) (via `@tailwindcss/vite`) + glassmorphism UI |
+| **Animation** | [Framer Motion](https://www.framer.com/motion/) |
 | **Icons** | [Lucide React](https://lucide.dev/) |
-| **Local Database** | [Dexie.js](https://dexie.org/) (IndexedDB wrapper) + `dexie-react-hooks` |
-| **Routing / SPA** | Vercel rewrite configuration ([`vercel.json`](./vercel.json)) |
+| **Local database** | [Dexie.js](https://dexie.org/) (IndexedDB) + `dexie-react-hooks` |
+| **PWA** | [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) (Workbox) |
+| **Linting** | [oxlint](https://oxc.rs/docs/guide/usage/linter.html) |
+| **Testing** | [Vitest](https://vitest.dev/) + jsdom |
+| **Hosting** | Static deploy on Vercel with SPA rewrites ([`vercel.json`](./vercel.json)) |
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-Ensure you have **Node.js** (v18 or higher) and **npm** installed on your machine.
-
-### Installation
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/personal-bookmark.git
-   cd personal-bookmark
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Run the development server**:
-   ```bash
-   npm run dev
-   ```
-
-4. Open `http://localhost:5173` in your browser.
-
----
-
-## 📦 Build for Production
-
-To create an optimized production build:
+Requires **Node.js 18+** and npm.
 
 ```bash
-npm run build
+git clone https://github.com/bonejah/personal-bookmarks.git
+cd personal-bookmarks
+npm install
+npm run dev
 ```
 
-You can preview the production build locally:
+Then open `http://localhost:5173`.
+
+### Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Type-check (`tsc -b`) and build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run oxlint |
+| `npm test` | Run the test suite once |
+| `npm run test:watch` | Run tests in watch mode |
+
+Run a single test file or case:
 
 ```bash
-npm run preview
+npx vitest run src/utils/dedup.test.ts
+npx vitest run -t 'always provides a favicon url'
 ```
 
 ---
 
-## 🌐 Deploy to Vercel
+## 🧪 Tests
 
-Since the database runs 100% in the user's browser, you can deploy this app to Vercel for free in seconds!
+Vitest covers the pure utilities — URL parsing, duplicate normalization, the category tree, the command-palette filter and the HTML bookmark parser. Test files live next to the code they cover as `src/**/*.test.ts`.
 
-### Option 1: Vercel CLI
+---
+
+## 🌐 Deploy
+
+The database runs entirely in the browser, so the app deploys as static files anywhere.
+
+**Vercel CLI:**
 
 ```bash
-npx vercel
+npx vercel          # preview
+npx vercel --prod   # production
 ```
 
-Follow the prompts, then run for production:
-
-```bash
-npx vercel --prod
-```
-
-### Option 2: GitHub Repository
-
-1. Push your repository to GitHub:
-   ```bash
-   git add .
-   git commit -m "Initial commit"
-   git push origin main
-   ```
-2. Import the repository in [Vercel Dashboard](https://vercel.com/dashboard).
-3. Vercel will auto-detect Vite (`Build: npm run build`, `Output: dist`). Click **Deploy**!
+**GitHub:** import the repository in the [Vercel Dashboard](https://vercel.com/dashboard). Vite is auto-detected (`Build: npm run build`, `Output: dist`), and [`vercel.json`](./vercel.json) rewrites every path to `index.html` so deep links work.
 
 ---
 
@@ -121,38 +134,43 @@ npx vercel --prod
 
 ```text
 personal-bookmark/
-├── public/
-│   └── favicon.svg
+├── public/                 # favicon.svg, icons.svg
 ├── src/
-│   ├── components/
-│   │   ├── AddBookmarkModal.tsx    # Modal to paste URL & auto-detect metadata
-│   │   ├── AddCategoryModal.tsx    # Modal to create custom subjects
-│   │   ├── BookmarkCard.tsx        # Card component with platform badges & thumbnails
-│   │   ├── BookmarkGrid.tsx        # Grid container with sorting & platform filters
-│   │   ├── CategoryIcon.tsx        # Dynamic Lucide icon mapper
-│   │   ├── EditBookmarkModal.tsx   # Modal to edit bookmark info
-│   │   ├── EditCategoryModal.tsx   # Modal to edit subject name, icon & color
-│   │   ├── ExportImportModal.tsx   # Modal to download or restore JSON backups
-│   │   ├── Navbar.tsx              # Header with search, theme toggle & backup button
-│   │   ├── PlatformIcons.tsx       # SVG brand icons (YouTube, LinkedIn, GitHub, X)
-│   │   └── Sidebar.tsx             # Subject list navigation with edit/delete actions
+│   ├── components/         # Navbar, Sidebar, BookmarkGrid/Card, modals,
+│   │                       # CommandPalette, Toast provider, icon helpers
 │   ├── db/
-│   │   └── database.ts             # Dexie.js IndexedDB schema & seed data
+│   │   └── database.ts     # Dexie schema (v2: nested folders) + seed data
+│   ├── hooks/
+│   │   └── useModalA11y.ts # Escape, focus trap/restore, scroll lock
 │   ├── types/
-│   │   └── bookmark.ts             # TypeScript interfaces for Category & Bookmark
+│   │   └── bookmark.ts     # Category, Bookmark, PlatformType, ParsedUrlMetadata
 │   ├── utils/
-│   │   ├── exportImport.ts         # JSON backup export & import functions
-│   │   └── urlParser.ts            # Smart URL metadata & platform parser
-│   ├── App.tsx                     # Main application layout & theme state
-│   ├── index.css                   # Tailwind CSS v4 & theme variables
-│   └── main.tsx                    # Entry point
-├── vercel.json                     # Vercel SPA rewrite rules
-├── vite.config.ts                  # Vite configuration
-└── package.json
+│   │   ├── categoryTree.ts       # subtree slugs & rolled-up counts
+│   │   ├── commandFilter.ts      # command palette ranking
+│   │   ├── dedup.ts              # URL normalization & duplicate check
+│   │   ├── dnd.ts                # drag-and-drop dataTransfer type
+│   │   ├── exportImport.ts       # JSON backup, restore, clear
+│   │   ├── htmlBookmarkParser.ts # Netscape bookmark HTML import
+│   │   └── urlParser.ts          # platform & metadata detection
+│   ├── App.tsx             # layout, state ownership, all database writes
+│   ├── index.css           # Tailwind v4 + light/dark theme variables
+│   └── main.tsx            # entry point, service worker registration
+├── vercel.json             # SPA rewrites
+├── vite.config.ts          # React, Tailwind, PWA plugins
+└── vitest.config.ts        # jsdom test environment
 ```
+
+---
+
+## 🔒 Privacy
+
+Bookmarks never leave your device: there is no server, no sync and no analytics. Two things are worth knowing:
+
+- Favicons are loaded from `https://www.google.com/s2/favicons?domain=…`, so Google sees the **domains** you save (not URLs, titles, tags or notes).
+- Because data lives in IndexedDB, clearing site data, using a private window or switching browsers loses it. Use the JSON export for backups.
 
 ---
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](LICENSE).
+MIT.
