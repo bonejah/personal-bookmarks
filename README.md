@@ -173,4 +173,4 @@ Bookmarks never leave your device: there is no server, no sync and no analytics.
 
 ## 📄 License
 
-MIT.
+Released under the [MIT License](LICENSE).
